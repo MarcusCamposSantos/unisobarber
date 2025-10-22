@@ -1,0 +1,28 @@
+
+CREATE DATABASE IF NOT EXISTS unisobarber CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE unisobarber;
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  service VARCHAR(100) NOT NULL,
+  barber VARCHAR(100) NOT NULL,
+  date DATE NOT NULL,
+  time TIME NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(40) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_bookings_barber_slot ON bookings (barber, date, time);
+
+
+-- Usuários (login/perfil)
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  phone VARCHAR(40) DEFAULT '',
+  password_hash VARCHAR(255) NOT NULL,
+  photo_path VARCHAR(255) DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
